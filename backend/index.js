@@ -2,6 +2,8 @@
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const assignmentRoutes = require("./routes/assignmentRoutes");
+const evaluationRoutes = require("./routes/evaluationRoutes");
 
 require("dotenv").config();
 
@@ -17,6 +19,8 @@ app.use(express.json());
 // Authentication routes
 app.use("/api/auth", authRoutes);
 
+app.use("/api/assignments", assignmentRoutes);
+app.use("/api/evaluations", evaluationRoutes);
 // Home API
 app.get("/", (req, res) => {
     res.send("Internal Evaluation Management System API is running!");
