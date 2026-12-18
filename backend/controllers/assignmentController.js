@@ -250,3 +250,23 @@ exports.updateAssignment = async (req, res) => {
         });
     }
 };
+// ADMIN: Get all evaluators
+exports.getEvaluators = async (req, res) => {
+    try {
+        const evaluators = await User.find({
+            role: "EVALUATOR"
+        }).select("name email").sort({ name: 1 });
+
+        res.status(200).json({
+            count: evaluators.length,
+            evaluators
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to retrieve evaluators",
+            error: error.message
+        });
+    }
+};
+

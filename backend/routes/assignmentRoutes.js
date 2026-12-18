@@ -1,6 +1,5 @@
 
 const express = require("express");
-
 const router = express.Router();
 
 const {
@@ -8,7 +7,8 @@ const {
     getAllAssignments,
     getMyAssignments,
     getAssignmentById,
-    updateAssignment
+    updateAssignment,
+    getEvaluators
 } = require("../controllers/assignmentController");
 
 const {
@@ -16,7 +16,7 @@ const {
     authorize
 } = require("../middleware/authMiddleware");
 
-// ADMIN routes
+// ADMIN: Create assignment
 router.post(
     "/",
     protect,
@@ -24,6 +24,7 @@ router.post(
     createAssignment
 );
 
+// ADMIN: View all assignments
 router.get(
     "/",
     protect,
@@ -31,6 +32,16 @@ router.get(
     getAllAssignments
 );
 
+// ADMIN: Get all evaluators
+// IMPORTANT: This must come before "/:id"
+router.get(
+    "/evaluators",
+    protect,
+    authorize("ADMIN"),
+    getEvaluators
+);
+
+// ADMIN: Update assignment
 router.put(
     "/:id",
     protect,
@@ -38,7 +49,7 @@ router.put(
     updateAssignment
 );
 
-// EVALUATOR route
+// EVALUATOR: View assigned assignments
 router.get(
     "/my",
     protect,
@@ -46,7 +57,7 @@ router.get(
     getMyAssignments
 );
 
-// View an individual assignment
+// View individual assignment
 router.get(
     "/:id",
     protect,
